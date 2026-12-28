@@ -1,0 +1,1572 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Pengubah Gaya Lagu: ubah lagu rock menjadi blues, dangdut, jazz, keroncong, reggae, EDM, dan gaya lain sebagai aransemen ulang. Analisis dan proses semua di browser, tanpa akun, tanpa unggah ke server.">
+<meta name="theme-color" content="#14161c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2314161c'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23f0a832'%3E%E2%99%AB%3C/text%3E%3C/svg%3E">
+<title>Pengubah Gaya Lagu — Rock jadi Blues &amp; Gaya Lain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14161c; --panel:#1d2029; --panel2:#232633; --line:#333748;
+  --text:#f2f0ea; --muted:#a7abba; --amber:#f0a832; --amber2:#ffc95e;
+  --teal:#2dd4bf; --red:#f26d6d; --green:#7bd88a;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding-bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+button,select,input{font:inherit;color:inherit}
+button,select,input[type=number],input[type=text]{min-height:44px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 30px}
+header.top{padding:10px 2px 4px}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.12;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
+h1 .hl{color:var(--amber)}
+.sub{color:var(--muted);font-size:15px;line-height:1.55;margin:0;max-width:65ch}
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin-top:16px}
+section.card>h2{font-size:18px;margin:0 0 4px;font-weight:800}
+section.card>p.hint{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 12px}
+.step{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;
+  background:var(--amber);color:#1a1405;font-size:13px;font-weight:800;margin-right:8px;vertical-align:-4px}
+.honest{background:#2a2113;border:1px solid #6b531f;border-radius:var(--radius);padding:14px 16px;margin-top:16px}
+.honest h2{font-size:15px;margin:0 0 6px;color:var(--amber2)}
+.honest p{margin:0;font-size:13.5px;line-height:1.6;color:#e8dcc0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 16px;
+  font-weight:700;cursor:pointer;font-size:14.5px}
+.btn:hover{border-color:var(--amber)}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:#1a1405}
+.btn.primary:hover{background:var(--amber2)}
+.btn.rec{background:#3a1d22;border-color:#7a3540;color:#ffb3ba}
+.btn.rec.on{background:var(--red);color:#2a0505;border-color:var(--red)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted);font-weight:600}
+label.f input,label.f select{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:15px;color:var(--text)}
+input[type=range]{accent-color:var(--amber);min-height:36px;width:100%}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+label.f{min-width:0}
+label.f input,label.f select{width:100%;min-width:0}
+@media(max-width:640px){.grid3,.grid4{grid-template-columns:1fr 1fr}}
+canvas#wave{width:100%;height:92px;background:var(--bg);border:1px solid var(--line);border-radius:10px;display:block}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat .k{font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.stat .v{font-family:"IBM Plex Mono",monospace;font-size:20px;font-weight:600;margin-top:2px}
+.stat .v small{font-size:12px;color:var(--muted)}
+#styleGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.styleBtn{text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;
+  padding:12px;cursor:pointer;min-height:76px}
+.styleBtn b{display:block;font-size:16px;margin-bottom:3px}
+.styleBtn span{font-size:12px;color:var(--muted);line-height:1.4;display:block}
+.styleBtn.sel{border-color:var(--amber);background:#2a2113}
+.styleBtn.sel b{color:var(--amber2)}
+#chordChips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;
+  font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:600;min-height:44px}
+.chip small{display:block;font-size:10px;color:var(--muted);font-weight:400}
+.chip.sel{border-color:var(--teal);color:var(--teal)}
+.mixerRow{display:grid;grid-template-columns:118px 44px 44px 1fr 1fr;gap:8px;align-items:center;
+  padding:9px 0;border-bottom:1px solid var(--line)}
+.mixerRow:last-child{border-bottom:none}
+.mixerRow .tname{font-weight:700;font-size:14px}
+.mixerRow .tname small{display:block;color:var(--muted);font-weight:400;font-size:11.5px}
+.tgl{width:44px;height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);
+  font-weight:800;font-size:13px;cursor:pointer}
+.tgl.mute.on{background:var(--red);color:#2a0505;border-color:var(--red)}
+.tgl.solo.on{background:var(--amber);color:#1a1405;border-color:var(--amber)}
+.mixerRow label{font-size:11px;color:var(--muted);font-weight:600;display:block}
+@media(max-width:640px){
+  .mixerRow{grid-template-columns:1fr 44px 44px}
+  .mixerRow .sliders{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+}
+.sliders{display:contents}
+@media(max-width:640px){.sliders{display:grid}}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer;padding:8px 0}
+.check input{width:22px;height:22px;accent-color:var(--amber);flex:none;margin-top:1px}
+pre#summaryPre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;
+  font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;margin:12px 0 0}
+.transport{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#191c24f2;backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);
+  padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.transport .inner{max-width:980px;margin:0 auto}
+.trow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ab{display:flex;border:1.5px solid var(--line);border-radius:11px;overflow:hidden}
+.ab button{background:transparent;border:none;padding:10px 14px;font-weight:800;cursor:pointer;font-size:14px;min-height:48px}
+.ab button.sel{background:var(--amber);color:#1a1405}
+#playBtn{width:56px;height:52px;border-radius:12px;border:none;background:var(--teal);color:#04231e;
+  font-size:22px;font-weight:800;cursor:pointer;flex:none}
+#stopBtn{width:52px;height:52px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);
+  font-size:18px;cursor:pointer;flex:none}
+#posLabel{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);min-width:118px}
+#meter{width:90px;height:14px;background:var(--bg);border:1px solid var(--line);border-radius:7px}
+.progress{height:8px;background:var(--bg);border:1px solid var(--line);border-radius:5px;margin-top:9px;overflow:hidden;cursor:pointer}
+.progress>div{height:100%;width:0;background:var(--amber)}
+.masterCtl{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-weight:700}
+.masterCtl input{width:110px}
+.status{font-size:13.5px;color:var(--teal);min-height:20px;margin-top:10px;line-height:1.5}
+.status.warn{color:var(--amber2)}
+.small{font-size:12.5px;color:var(--muted);line-height:1.6}
+ol.guide{margin:8px 0;padding-left:22px;font-size:14px;line-height:1.7}
+footer{color:var(--muted);font-size:12.5px;line-height:1.6;margin-top:22px;padding:0 2px}
+.val{font-family:"IBM Plex Mono",monospace;color:var(--amber2);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>Pengubah <span class="hl">Gaya Lagu</span></h1>
+  <p class="sub">Lagu rock jadi blues, dangdut, jazz, keroncong, reggae, EDM, atau orkestra. Aplikasi menganalisis tempo, nada dasar, akor, dan melodi dominan lagumu, lalu membuat <b>aransemen ulang baru</b> dengan instrumen sintesis browser sesuai gaya pilihan. Semua proses di HP-mu sendiri — tanpa akun, audio tidak diunggah ke server mana pun.</p>
+</header>
+
+<div class="honest">
+  <h2>Cara kerja sebenarnya — baca dulu, Budi</h2>
+  <p>Aplikasi web di browser <b>tidak bisa</b> memisahkan vokal dan instrumen lagu jadi secara sempurna, dan tidak bisa mengubah rekaman rock asli menjadi rekaman blues asli dengan penyanyi yang sama. Yang dilakukan aplikasi ini: menganalisis perkiraan tempo, nada dasar, akor per birama, dan melodi dominan, lalu memainkan aransemen baru (drum, bass, pengiring, melodi) dengan pola khas gaya tujuan. Hasil terbaik untuk melodi tunggal atau akustik yang jelas; lagu penuh banyak instrumen hasilnya perkiraan aransemen. Kamu bisa mempertahankan audio asli sebagai panduan dengan volume terpisah, atau mendengar aransemen barunya saja.</p>
+</div>
+
+<section class="card" id="secSumber">
+  <h2><span class="step">1</span>Sumber lagu</h2>
+  <p class="hint">Mulai dari contoh lagu rock bawaan, unggah file audio dari HP (WAV/MP3/M4A/OGG), atau rekam melodi lewat mikrofon.</p>
+  <div class="row">
+    <button class="btn primary" id="demoBtn" type="button">▶ Contoh rock bawaan</button>
+    <button class="btn" id="uploadBtn" type="button">📂 Unggah audio</button>
+    <input type="file" id="fileInput" accept="audio/*,.wav,.mp3,.m4a,.ogg" hidden>
+    <button class="btn rec" id="recBtn" type="button">● Rekam mikrofon</button>
+  </div>
+  <div style="height:12px"></div>
+  <label class="f">Judul lagu
+    <input type="text" id="titleInput" value="Riff Senja (contoh rock)" maxlength="60">
+  </label>
+  <div style="height:12px"></div>
+  <canvas id="wave" width="900" height="184" aria-label="Bentuk gelombang audio asli"></canvas>
+  <p class="small" id="origInfo">Contoh bawaan: riff rock E minor 132 BPM, 8 birama. Tekan tombol putar di bawah untuk mendengar versi aslinya (A), lalu bandingkan dengan hasil gaya baru (B). Gaya tujuan awal: Blues.</p>
+  <div class="row">
+    <button class="btn" id="analyzeBtn" type="button" disabled>🔍 Analisis audio unggahan</button>
+    <span class="small">Analisis memperkirakan tempo, nada dasar, akor per birama, dan melodi dominan (maks. 90 detik pertama).</span>
+  </div>
+  <div class="status" id="anaStatus" role="status"></div>
+</section>
+
+<section class="card" id="secAnalisis">
+  <h2><span class="step">2</span>Hasil analisis &amp; koreksi manual</h2>
+  <p class="hint">Perkiraan mesin bisa meleset — koreksi di sini kalau telingamu berkata lain. Mengubah nada dasar menggeser akor dan melodi mengikuti.</p>
+  <div class="grid4">
+    <div class="stat"><div class="k">Tempo asli</div><div class="v" id="statBpm">132 <small>BPM</small></div></div>
+    <div class="stat"><div class="k">Nada dasar</div><div class="v" id="statKey">E minor</div></div>
+    <div class="stat"><div class="k">Birama</div><div class="v" id="statBars">8</div></div>
+    <div class="stat"><div class="k">Not melodi</div><div class="v" id="statNotes">—</div></div>
+  </div>
+  <div style="height:14px"></div>
+  <div class="grid3">
+    <label class="f">Tempo hasil (BPM) — <span id="baseBpmLabel">asli 132</span>
+      <input type="number" id="bpmInput" min="40" max="220" step="1" value="108">
+    </label>
+    <label class="f">Nada dasar
+      <select id="keySelect"></select>
+    </label>
+    <label class="f">Mode
+      <select id="modeSelect"><option value="minor">Minor</option><option value="major">Mayor</option></select>
+    </label>
+    <label class="f">Tanda birama
+      <select id="sigSelect">
+        <option value="4">4/4</option><option value="3">3/4</option><option value="3.6">6/8</option>
+      </select>
+    </label>
+    <label class="f">Geser awal audio (detik)
+      <input type="number" id="offsetInput" min="0" max="30" step="0.1" value="0">
+    </label>
+    <label class="f">Panjang hasil
+      <select id="lengthSelect">
+        <option value="full">Penuh (semua birama)</option>
+        <option value="30">30 detik pertama</option>
+        <option value="60">60 detik pertama</option>
+        <option value="loop4">Loop 4 birama pertama</option>
+      </select>
+    </label>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <span class="small" style="font-weight:700">Transpose hasil:</span>
+    <button class="btn" id="transDown" type="button" aria-label="Transpose turun setengah nada">− ½ nada</button>
+    <span class="val" id="transposeVal">0</span>
+    <button class="btn" id="transUp" type="button" aria-label="Transpose naik setengah nada">+ ½ nada</button>
+    <label class="check" style="padding:0"><input type="checkbox" id="loopCheck"> Ulangi putaran (loop)</label>
+  </div>
+  <label class="f" style="margin-top:10px">Sumber melodi di aransemen baru
+    <select id="melodyMode">
+      <option value="detected">Melodi terdeteksi / contoh bawaan</option>
+      <option value="auto">Buat melodi otomatis dari akor</option>
+      <option value="none">Tanpa melodi (pengiring saja, untuk karaoke/jamming)</option>
+    </select>
+  </label>
+</section>
+
+<section class="card" id="secGaya">
+  <h2><span class="step">3</span>Gaya tujuan</h2>
+  <p class="hint">Setiap gaya mengubah pola drum, bass, pengiring, rasa tempo/swing, instrumen, efek, dan dinamika — bukan sekadar EQ. Memilih gaya juga menyarankan tempo hasil baru.</p>
+  <div id="styleGrid" role="radiogroup" aria-label="Pilihan gaya tujuan"></div>
+  <p class="small" id="styleDesc" style="margin-top:10px"></p>
+  <div class="grid2" style="margin-top:10px">
+    <label class="f">Instrumen lead melodi (pengganti suara asli)
+      <select id="leadSelect">
+        <option value="auto">Otomatis mengikuti gaya</option>
+        <option value="guitarLead">Gitar lead</option>
+        <option value="harmonica">Harmonika (khas blues)</option>
+        <option value="piano">Piano</option>
+        <option value="flute">Suling</option>
+        <option value="violin">Biola</option>
+        <option value="synthLead">Synth lead</option>
+        <option value="voiceGuide">Suara panduan sintesis (tanpa lirik)</option>
+      </select>
+    </label>
+    <label class="f">Volume lead terpisah <span class="val" id="leadVolVal">100%</span>
+      <input type="range" id="leadVol" min="0" max="150" value="100"></label>
+  </div>
+  <p class="small">Melodi utama memang diganti instrumen lead pilihanmu — suaranya berbeda dari rekaman asli, dan itu disengaja: ini aransemen ulang sintesis, bukan penyanyi aslinya. Suara panduan sintesis hanya bunyi vokal "aa" tanpa lirik untuk membantu mengikuti melodi.</p>
+  <div id="blues12Wrap">
+    <label class="check"><input type="checkbox" id="blues12Check" checked>
+      <span><b>Pola 12-bar blues</b> — akor diganti progresi I7–IV7–V7 khas blues dalam nada dasar lagu, melodi tetap dipertahankan dan diulang mengikuti 12 birama.</span></label>
+  </div>
+  <div class="grid3" style="margin-top:8px">
+    <label class="f">Intensitas gaya <span class="val" id="intensityVal">70%</span>
+      <input type="range" id="intensityRange" min="0" max="100" value="70"></label>
+    <label class="f">Swing / shuffle <span class="val" id="swingVal">62%</span>
+      <input type="range" id="swingRange" min="0" max="100" value="62"></label>
+    <label class="f">Humanize <span class="val" id="humanVal">35%</span>
+      <input type="range" id="humanRange" min="0" max="100" value="35"></label>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <button class="btn" id="varBtn" type="button">🎲 Buat ulang variasi pola</button>
+    <span class="small">Variasi mengubah fill drum, ornamen melodi, dan detail pengiring. <span id="seedLabel"></span></span>
+  </div>
+</section>
+
+<section class="card" id="secAkor">
+  <h2><span class="step">4</span>Editor akor per birama</h2>
+  <p class="hint">Ketuk birama, lalu ganti akornya. Ini akor sumber; pola 12-bar blues (bila aktif) menimpanya saat gaya Blues dipilih.</p>
+  <div id="chordChips"></div>
+  <div class="row" style="margin-top:12px">
+    <span class="small" style="font-weight:700" id="chordEditLabel">Birama 1:</span>
+    <label class="f">Akar akor<select id="chordRootSel"></select></label>
+    <label class="f">Jenis akor<select id="chordQualSel"></select></label>
+    <button class="btn" id="addBarBtn" type="button">+ Tambah birama</button>
+    <button class="btn" id="delBarBtn" type="button">− Hapus birama terakhir</button>
+  </div>
+</section>
+
+<section class="card" id="secMixer">
+  <h2><span class="step">5</span>Mixer trek aransemen</h2>
+  <p class="hint">Mute (M), solo (S), volume, dan pan kiri–kanan per trek. Berlaku untuk putaran hasil dan ekspor WAV/MIDI.</p>
+  <div id="mixer"></div>
+  <div style="margin-top:12px">
+    <span class="small" style="font-weight:700">Audio asli saat memutar hasil (B):</span>
+    <label class="check"><input type="radio" name="guide" value="off" checked>
+      <span><b>Aransemen baru saja</b> — dengar hasil gaya barunya bersih.</span></label>
+    <label class="check"><input type="radio" name="guide" value="on">
+      <span><b>Pertahankan audio asli sebagai panduan</b> — audio asli ikut berbunyi mengikuti tempo hasil (nada ikut bergeser bila tempo diubah jauh), volume terpisah di bawah. Hanya untuk audio unggahan/rekaman.</span></label>
+    <label class="f" style="max-width:320px">Volume panduan audio asli <span class="val" id="guideVolVal">35%</span>
+      <input type="range" id="guideVol" min="0" max="100" value="35"></label>
+  </div>
+</section>
+
+<section class="card" id="secEkspor">
+  <h2><span class="step">6</span>Ekspor hasil</h2>
+  <p class="hint">File terunduh ke folder Download Android. Nama file mengikuti judul lagu + gaya tujuan.</p>
+  <div class="row">
+    <button class="btn primary" id="exportWav" type="button">⬇ WAV aransemen</button>
+    <button class="btn" id="exportMidi" type="button">⬇ MIDI multi-trek</button>
+    <button class="btn" id="exportXml" type="button">⬇ MusicXML / partitur</button>
+    <button class="btn" id="exportTxt" type="button">⬇ Ringkasan teks</button>
+    <button class="btn" id="copySummary" type="button">Salin ringkasan</button>
+  </div>
+  <div class="status" id="exportStatus" role="status"></div>
+  <pre id="summaryPre"></pre>
+</section>
+
+<section class="card">
+  <h2>Pasang ke layar utama Android</h2>
+  <ol class="guide">
+    <li>Buka halaman ini di Chrome Android.</li>
+    <li>Ketuk menu titik tiga (⋮) di kanan atas.</li>
+    <li>Pilih <b>Tambahkan ke layar Utama</b> / <b>Instal aplikasi</b>, lalu konfirmasi.</li>
+    <li>Ikon Pengubah Gaya Lagu muncul seperti aplikasi biasa — ketuk untuk membuka, tanpa akun apa pun.</li>
+  </ol>
+  <p class="small">Ini aplikasi web, bukan APK Play Store. Mikrofon hanya aktif saat kamu menekan tombol rekam, dan rekamannya tidak dikirim ke mana pun.</p>
+</section>
+
+<footer>
+  <p><b>Hak cipta:</b> gunakan lagu milikmu sendiri atau yang kamu punya izinnya. Hasil aransemen ulang lagu orang lain tidak otomatis bebas hak cipta — jangan diklaim sebagai karya bebas hak cipta, dan perhatikan izin bila dipublikasikan atau dikomersialkan.</p>
+  <p>Suara instrumen adalah sintesis browser (bukan rekaman studio, bukan stem separation AI). Kualitas analisis bergantung pada kejernihan melodi dan akor lagu sumber.</p>
+</footer>
+</div>
+
+<div class="transport" aria-label="Transport putar">
+  <div class="inner">
+    <div class="trow">
+      <div class="ab" role="group" aria-label="Perbandingan A B">
+        <button id="abOrig" type="button">A · Asli</button>
+        <button id="abNew" type="button" class="sel">B · Gaya baru</button>
+      </div>
+      <button id="playBtn" type="button" aria-label="Putar atau jeda">▶</button>
+      <button id="stopBtn" type="button" aria-label="Berhenti">■</button>
+      <span id="posLabel">Birama 1 · 0:00</span>
+      <canvas id="meter" width="180" height="28" aria-label="Meter level"></canvas>
+      <span class="masterCtl">Master
+        <input type="range" id="masterRange" min="0" max="100" value="85" aria-label="Volume master">
+      </span>
+    </div>
+    <div class="progress" id="progressBar" role="slider" aria-label="Posisi putar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+      <div id="progressFill"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ============ Util & teori musik ============ */
+var $=function(id){return document.getElementById(id)};
+var NOTE_NAMES=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+var QUAL={maj:{label:"Mayor",suf:"",iv:[0,4,7]},min:{label:"Minor",suf:"m",iv:[0,3,7]},
+  "7":{label:"Dominan 7",suf:"7",iv:[0,4,7,10]},maj7:{label:"Mayor 7",suf:"maj7",iv:[0,4,7,11]},
+  min7:{label:"Minor 7",suf:"m7",iv:[0,3,7,10]},dim:{label:"Diminished",suf:"dim",iv:[0,3,6]},
+  sus4:{label:"Sus4",suf:"sus4",iv:[0,5,7]}};
+function chordName(c){return NOTE_NAMES[((c.root%12)+12)%12]+QUAL[c.q].suf}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function fmtTime(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+function midiFreq(m){return 440*Math.pow(2,(m-69)/12)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fileBase(){var t=($("titleInput").value||"lagu").trim().toLowerCase()
+  .replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"lagu";
+  return t+"-gaya-"+STYLES[state.style].name.toLowerCase().replace(/[^a-z0-9]+/g,"-")}
+function download(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}
+
+/* ============ State ============ */
+var DEMO_MELODY_BARS=[
+ [64,0,64,67,64,0,69,67],[64,0,64,67,71,69,67,64],
+ [67,0,67,71,74,71,67,69],[69,0,69,73,71,69,67,64],
+ [64,0,64,67,64,0,69,67],[64,0,64,67,71,69,67,64],
+ [72,0,72,76,74,72,71,67],[74,0,74,78,76,74,71,64]];
+function demoSong(){
+  var mel=[];
+  DEMO_MELODY_BARS.forEach(function(bar,bi){bar.forEach(function(m,i){
+    if(m)mel.push({start:bi*4+i*0.5,dur:0.46,midi:m,vel:0.9});});});
+  return {title:"Riff Senja (contoh rock)",baseBpm:132,keyRoot:4,mode:"minor",beatsPerBar:4,
+    chords:[{root:4,q:"min"},{root:4,q:"min"},{root:7,q:"maj"},{root:9,q:"maj"},
+            {root:4,q:"min"},{root:4,q:"min"},{root:0,q:"maj"},{root:2,q:"maj"}],
+    melody:mel,source:"demo"};
+}
+var state={song:demoSong(),style:"blues",transpose:0,seed:7,selBar:0,leadChoice:"auto",leadVol:1,
+  audioBuffer:null,origBpm:132,ab:"new",
+  tracks:{melody:{vol:0.85,pan:0,mute:false,solo:false},
+          comp:{vol:0.7,pan:-0.15,mute:false,solo:false},
+          bass:{vol:0.85,pan:0,mute:false,solo:false},
+          drums:{vol:0.8,pan:0,mute:false,solo:false},
+          pad:{vol:0.45,pan:0.15,mute:false,solo:false}}};
+var TRACK_LABELS={melody:"Melodi",comp:"Pengiring akor",bass:"Bass",drums:"Drum",pad:"Pad / string"};
+
+/* ============ Definisi gaya ============ */
+var STYLES={
+ blues:{name:"Blues",desc:"Shuffle 12-bar, walking bass, harmonika melodi, gitar crunch ringan, organ pad, drum shuffle.",
+   bpmF:0.82,swing:62,mel:"harmonica",comp:"bluesGuitar",bass:"walking",drum:"shuffle",pad:"organ",verb:0.28,drive:0.3,melName:"Harmonika",compName:"Gitar crunch",padName:"Organ"},
+ rock:{name:"Rock",desc:"Gitar distorsi power chord, bass eighth-note, drum rock lurus, melodi gitar lead.",
+   bpmF:1.0,swing:0,mel:"guitarLead",comp:"powerGuitar",bass:"eighth",drum:"rock",pad:"strings",verb:0.15,drive:0.85,melName:"Gitar lead",compName:"Gitar power chord",padName:"String tipis"},
+ pop:{name:"Pop",desc:"Piano arpeggio, bass pop, drum pop bersih, string pad, melodi synth cerah.",
+   bpmF:0.95,swing:4,mel:"synthLead",comp:"pianoArp",bass:"pop",drum:"pop",pad:"strings",verb:0.3,drive:0,melName:"Synth lead",compName:"Piano arpeggio",padName:"String"},
+ jazz:{name:"Jazz / Swing",desc:"Ride swing, walking bass, comping piano shell voicing, melodi piano.",
+   bpmF:0.9,swing:66,mel:"piano",comp:"jazzComp",bass:"walking",drum:"swing",pad:"organ",verb:0.22,drive:0,melName:"Piano",compName:"Piano comping",padName:"Organ lembut"},
+ dangdut:{name:"Dangdut / Koplo ringan",desc:"Kendang koplo ringan, suling melodi, stab keyboard, bass dangdut sinkop.",
+   bpmF:1.0,swing:6,mel:"flute",comp:"dangdutKeys",bass:"dangdut",drum:"dangdut",pad:"strings",verb:0.25,drive:0,melName:"Suling",compName:"Keyboard stab",padName:"String"},
+ reggae:{name:"Reggae",desc:"One-drop drum, skank gitar offbeat, bass melodis santai, organ bubble.",
+   bpmF:0.78,swing:8,mel:"guitarClean",comp:"skank",bass:"reggae",drum:"onedrop",pad:"organ",verb:0.32,drive:0.05,melName:"Gitar clean",compName:"Gitar skank",padName:"Organ bubble"},
+ folk:{name:"Akustik / Folk",desc:"Fingerpicking gitar akustik, bass root–fifth, shaker lembut, suling melodi.",
+   bpmF:0.92,swing:10,mel:"flute",comp:"fingerpick",bass:"rootFifth",drum:"soft",pad:"strings",verb:0.35,drive:0,melName:"Suling",compName:"Gitar fingerpick",padName:"String"},
+ keroncong:{name:"Keroncong",desc:"Strumming ukulele cuk–cak, bass keroncong, suling melodi, string manis.",
+   bpmF:0.85,swing:28,mel:"flute",comp:"ukulele",bass:"keroncong",drum:"keroncong",pad:"strings",verb:0.3,drive:0,melName:"Suling",compName:"Ukulele strum",padName:"String"},
+ edm:{name:"EDM / Dance",desc:"Four-on-the-floor, bass offbeat, synth arpeggio 16th, pad synth lebar.",
+   bpmF:1.05,swing:0,mel:"synthLead",comp:"synthArp",bass:"edm",drum:"fourfloor",pad:"synthPad",verb:0.2,drive:0.1,melName:"Synth lead",compName:"Synth arpeggio",padName:"Pad synth"},
+ orkestra:{name:"Orkestra / Ballad",desc:"String lush, piano arpeggio lambat, bass nada panjang, timpani lembut, melodi biola.",
+   bpmF:0.8,swing:6,mel:"violin",comp:"pianoSlow",bass:"half",drum:"orkestra",pad:"strings",verb:0.55,drive:0,melName:"Biola",compName:"Piano",padName:"String orkestra"}
+};
+var STYLE_ORDER=["blues","rock","pop","jazz","dangdut","reggae","folk","keroncong","edm","orkestra"];
+var LEAD_NAMES={guitarLead:"Gitar lead",harmonica:"Harmonika",piano:"Piano",flute:"Suling",
+  violin:"Biola",synthLead:"Synth lead",voiceGuide:"Suara panduan sintesis",guitarClean:"Gitar clean"};
+function leadInstrument(styleKey){
+  if(state.leadChoice&&state.leadChoice!=="auto")return state.leadChoice;
+  return STYLES[styleKey].mel;
+}
+
+/* ============ Aransemen: akor efektif & pembuatan event ============ */
+function beatsPerBar(){var v=parseFloat($("sigSelect").value);return v>3.5?4:3}
+function effBpm(){return clamp(parseFloat($("bpmInput").value)||100,40,220)}
+function blues12Chords(){
+  var r=state.song.keyRoot, maj=state.song.mode==="major";
+  var I={root:r,q:"7"},IV={root:(r+5)%12,q:"7"},V={root:(r+7)%12,q:"7"};
+  if(!maj){I={root:r,q:"min7"};IV={root:(r+5)%12,q:"min7"};V={root:(r+7)%12,q:"7"}}
+  return [I,I,I,I,IV,IV,I,I,V,IV,I,V].map(function(c){return{root:c.root,q:c.q}});
+}
+function effectiveChords(styleKey){
+  if(styleKey==="blues"&&$("blues12Check").checked)return blues12Chords();
+  return state.song.chords;
+}
+function totalBeats(styleKey){
+  var bars=effectiveChords(styleKey).length,bpb=beatsPerBar();
+  var len=$("lengthSelect").value;
+  if(len==="loop4")return Math.min(4,bars)*bpb;
+  var full=bars*bpb;
+  if(len==="30"||len==="60")return Math.min(full,parseFloat(len)*effBpm()/60);
+  return full;
+}
+function chordMidi(ch,base){ /* nada akor di sekitar base */
+  return QUAL[ch.q].iv.map(function(iv){var m=base+((ch.root+iv)%12);
+    while(m<base)m+=12;while(m>=base+12)m-=12;return m});
+}
+function bassRoot(ch){var m=36+ch.root;if(m>43)m-=12;return m}
+function autoMelody(chords,bpb,rng){
+  var scale=state.song.mode==="major"?[0,2,4,5,7,9,11]:[0,3,5,7,10];
+  var notes=[],prev=64+((state.song.keyRoot+7)%12)-7;
+  chords.forEach(function(ch,bi){
+    var steps=[0,1,2,3].filter(function(){return rng()<0.82});
+    if(!steps.length)steps=[0];
+    steps.forEach(function(s,i){
+      var tones=QUAL[ch.q].iv.map(function(iv){return 60+((ch.root+iv)%12)});
+      tones=tones.concat(scale.map(function(iv){return 60+((state.song.keyRoot+iv)%12)}));
+      tones.sort(function(a,b){return Math.abs(a-prev)-Math.abs(b-prev)});
+      var m=tones[Math.floor(rng()*Math.min(4,tones.length))];
+      if(m<60)m+=12;if(m>79)m-=12;prev=m;
+      var next=(i+1<steps.length)?steps[i+1]:bpb;
+      notes.push({start:bi*bpb+s,dur:Math.max(0.4,(next-s)*0.9),midi:m,vel:0.85});
+    });
+  });
+  return notes;
+}
+/* Pola drum per gaya: langkah 16th dalam birama 4/4 */
+var DRUM_PATTERNS={
+ shuffle:{kick:[0,8],snare:[4,12],hat:[0,3,6,8,11,14],ghost:[7,15]},
+ rock:{kick:[0,8,10],snare:[4,12],hat:[0,2,4,6,8,10,12,14],crash:[0]},
+ pop:{kick:[0,8],snare:[4,12],hat:[0,2,4,6,8,10,12,14]},
+ swing:{kick:[0,8],snare:[7,15],ride:[0,4,6,8,12,14],hat:[4,12]},
+ dangdut:{kick:[0,8],snare:[4,12],hat:[0,2,4,6,8,10,12,14],tomLow:[0,6,8,14],tomHigh:[3,7,11,15]},
+ onedrop:{kick:[8],snare:[8],hat:[0,2,4,6,8,10,12,14],rim:[0,6,10]},
+ soft:{kick:[0,8],snare:[4,12],shaker:[0,2,4,6,8,10,12,14]},
+ keroncong:{tomLow:[0,8],hat:[2,6,10,14],shaker:[0,4,8,12],rim:[4,12]},
+ fourfloor:{kick:[0,4,8,12],clap:[4,12],hat:[2,6,10,14],openHat:[14]},
+ orkestra:{kick:[0],shaker:[],crash:[0]}
+};
+function generateEvents(styleKey,forExport){
+  var st=STYLES[styleKey],chords=effectiveChords(styleKey),bpb=beatsPerBar();
+  var bars=chords.length,total=totalBeats(styleKey);
+  var intensity=parseFloat($("intensityRange").value)/100;
+  var swing=parseFloat($("swingRange").value)/100;
+  var human=parseFloat($("humanRange").value)/100;
+  var rng=mulberry32(state.seed*1000+styleKey.length*17+bars);
+  var ev=[];
+  function push(track,kind,start,dur,vel,extra){
+    if(start>=total)return;
+    var s=start;
+    /* swing: geser eighth offbeat */
+    var frac=((s%1)+1)%1;
+    if(Math.abs(frac-0.5)<0.01)s+=swing*0.16;
+    if(human>0&&kind!=="drum")s+=(rng()-0.5)*0.03*human;
+    if(human>0&&kind==="drum")s+=(rng()-0.5)*0.015*human;
+    var e={track:track,kind:kind,start:Math.max(0,s),dur:Math.min(dur,total-s),
+      vel:clamp(vel*(1+(rng()-0.5)*0.25*human),0.05,1)};
+    if(extra)for(var k in extra)e[k]=extra[k];
+    ev.push(e);
+  }
+  function note(track,midi,start,dur,vel,inst,extra){
+    var x={midi:midi+state.transpose,inst:inst};if(extra)for(var k in extra)x[k]=extra[k];
+    push(track,"note",start,dur,vel,x);
+  }
+  /* ---- Melodi ---- */
+  var melMode=$("melodyMode").value,melody=[];
+  if(melMode==="detected"){
+    var src=state.song.melody,srcLen=state.song.chords.length*bpb;
+    var reps=Math.ceil((bars*bpb)/Math.max(srcLen,1));
+    for(var r=0;r<reps;r++)src.forEach(function(n){
+      melody.push({start:n.start+r*srcLen,dur:n.dur,midi:n.midi,vel:n.vel||0.9});});
+  }else if(melMode==="auto"){melody=autoMelody(chords,bpb,rng)}
+  var lead=leadInstrument(styleKey);
+  melody.forEach(function(n){
+    if(n.start>=total)return;
+    var extra={};
+    if((styleKey==="blues"||lead==="harmonica"||lead==="guitarLead")&&n.dur>=0.9&&rng()<0.55)
+      extra.bend=-1; /* bend naik dari setengah nada di bawah */
+    if((styleKey==="dangdut"||styleKey==="keroncong")&&intensity>0.45&&rng()<0.3&&n.start>=0.25)
+      note("melody",n.midi+2,n.start-0.22,0.2,0.45,lead);
+    if(styleKey==="jazz"&&intensity>0.5&&n.dur>=1.4&&rng()<0.4){
+      note("melody",n.midi,n.start,n.dur*0.6,n.vel,lead,extra);
+      note("melody",n.midi+2,n.start+n.dur*0.6,n.dur*0.2,0.6,lead);
+      note("melody",n.midi,n.start+n.dur*0.8,n.dur*0.2,0.7,lead);
+    }else note("melody",n.midi,n.start,n.dur,n.vel,lead,extra);
+  });
+  /* ---- Per birama: pengiring, bass, drum, pad ---- */
+  chords.forEach(function(ch,bi){
+    var b0=bi*bpb;if(b0>=total)return;
+    var nextCh=chords[(bi+1)%bars];
+    var tones=chordMidi(ch,55),root=bassRoot(ch);
+    var fifth=root+7,oct=root+12;
+    var third=root+(QUAL[ch.q].iv[1]||4);
+    /* Pengiring */
+    var comp=st.comp;
+    if(comp==="powerGuitar"){
+      for(var s=0;s<bpb*2;s++)[root+12,root+19,root+24].forEach(function(m){
+        note("comp",m,b0+s*0.5,0.42,0.75,"guitarDrive")});
+    }else if(comp==="bluesGuitar"){
+      [0,1,2,3].forEach(function(q){if(q<bpb)tones.forEach(function(m){
+        note("comp",m,b0+q,0.55,0.55,"guitarClean")})});
+      if(intensity>0.5)[1.5,3.5].forEach(function(q){if(q<bpb)tones.forEach(function(m){
+        note("comp",m,b0+q,0.3,0.4,"guitarClean")})});
+    }else if(comp==="pianoArp"||comp==="pianoSlow"){
+      var step=comp==="pianoSlow"?1:0.5,seq=tones.concat([tones[0]+12]);
+      for(var i=0;i<bpb/step;i++)note("comp",seq[i%seq.length],b0+i*step,step*1.4,0.6,"piano");
+    }else if(comp==="jazzComp"){
+      var shell=[tones[1]||tones[0],tones[3]||tones[0]+10,tones[0]+14];
+      [0.5,1.75,2.5,3.5].forEach(function(q,qi){
+        if(q<bpb&&(qi<2||rng()<intensity))shell.forEach(function(m){
+          note("comp",m,b0+q,0.5,0.5,"piano")})});
+    }else if(comp==="dangdutKeys"){
+      [0,0.75,1.5,2,2.75,3.5].forEach(function(q){if(q<bpb)tones.forEach(function(m){
+        note("comp",m+12,b0+q,0.28,0.5,"keys")})});
+    }else if(comp==="skank"){
+      for(var q2=0.5;q2<bpb;q2+=1)tones.forEach(function(m){
+        note("comp",m,b0+q2,0.22,0.6,"guitarClean")});
+    }else if(comp==="fingerpick"){
+      var seq2=[root+12,tones[1]||tones[0],tones[2]||tones[0],tones[1]||tones[0],
+                root+19,tones[2]||tones[0],tones[1]||tones[0],tones[0]+12];
+      for(var i2=0;i2<bpb*2;i2++)note("comp",seq2[i2%seq2.length],b0+i2*0.5,0.7,0.55,"guitarClean");
+    }else if(comp==="ukulele"){
+      for(var i3=0;i3<bpb*4;i3++){var up=i3%2===0;
+        tones.forEach(function(m,ti){
+          note("comp",m+12,b0+i3*0.25+(up?ti:tones.length-ti)*0.012,0.22,0.34,"ukulele")});}
+    }else if(comp==="synthArp"){
+      var seq3=tones.concat([tones[0]+12,tones[1]+12]);
+      for(var i4=0;i4<bpb*4;i4++)note("comp",seq3[i4%seq3.length]+12,b0+i4*0.25,0.24,0.45,"synthArp");
+    }
+    /* Bass */
+    var bp=st.bass;
+    if(bp==="walking"){
+      var approach=bassRoot(nextCh)-1;
+      [root,third,fifth,approach].forEach(function(m,q){
+        if(q<bpb)note("bass",m,b0+q,0.92,0.85,"bass")});
+    }else if(bp==="eighth"){
+      for(var s2=0;s2<bpb*2;s2++)note("bass",root,b0+s2*0.5,0.44,0.8,"bassDrive");
+    }else if(bp==="pop"){
+      [0,1,2,3].forEach(function(q){if(q<bpb)note("bass",q===2?fifth:root,b0+q,0.9,0.8,"bass")});
+      if(intensity>0.55&&bpb>=4)note("bass",oct,b0+3.5,0.4,0.55,"bass");
+    }else if(bp==="dangdut"){
+      [[0,root],[0.75,root],[1.5,fifth],[2,root],[2.75,root],[3.5,fifth]].forEach(function(p){
+        if(p[0]<bpb)note("bass",p[1],b0+p[0],0.4,0.85,"bass")});
+    }else if(bp==="reggae"){
+      [[0.5,root],[1.5,fifth],[2,oct],[3,third]].forEach(function(p){
+        if(p[0]<bpb)note("bass",p[1],b0+p[0],0.8,0.85,"bass")});
+    }else if(bp==="rootFifth"||bp==="keroncong"){
+      [0,1,2,3].forEach(function(q){if(q<bpb)
+        note("bass",q%2?fifth:root,b0+q,0.9,0.75,"bass")});
+    }else if(bp==="edm"){
+      for(var q3=0.5;q3<bpb;q3+=1)note("bass",root,b0+q3,0.45,0.9,"bassSynth");
+    }else if(bp==="half"){
+      note("bass",root,b0,Math.min(2,bpb)*0.95,0.8,"bass");
+      if(bpb>2)note("bass",fifth,b0+2,(bpb-2)*0.95,0.7,"bass");
+    }
+    /* Pad */
+    var padInst=st.pad==="organ"?"organ":(st.pad==="synthPad"?"synthPad":"strings");
+    var padVel=styleKey==="rock"?0.22:0.4;
+    tones.forEach(function(m){note("pad",m+12,b0,bpb*0.98,padVel,padInst)});
+    if(styleKey==="orkestra")note("pad",root+24,b0,bpb*0.98,0.35,"strings");
+    /* Drum */
+    var pat=DRUM_PATTERNS[st.drum]||{};
+    Object.keys(pat).forEach(function(d){
+      pat[d].forEach(function(step16){
+        var pos=step16/4;if(pos>=bpb)return;
+        if(d==="crash"&&bi>0&&rng()<0.75)return;
+        var vel=d==="hat"||d==="shaker"?0.4:(d==="ghost"?0.3:0.9);
+        if(d==="ghost"&&rng()>intensity)return;
+        push("drums","drum",b0+pos,0.3,vel,{drum:d});
+      });
+    });
+    if(intensity>0.6&&(st.drum==="fourfloor"||st.drum==="pop"||st.drum==="rock")){
+      for(var h=0;h<bpb*4;h+=2)if(h%4===2)continue;
+      else if(rng()<0.5)push("drums","drum",b0+h/4,0.15,0.22,{drum:"hat"});
+    }
+    /* Fill di birama terakhir */
+    if(bi===bars-1&&intensity>0.35&&bpb>=4){
+      [3,3.25,3.5,3.75].forEach(function(q,i){
+        push("drums","drum",b0+q,0.25,0.55+i*0.12,{drum:i%2?"tomHigh":"tomLow"})});
+    }
+  });
+  ev.sort(function(a,b){return a.start-b.start});
+  return {events:ev,totalBeats:total,chords:chords,bars:bars};
+}
+
+/* ============ Sintesis instrumen (live & offline sama) ============ */
+var noiseCache=new WeakMap();
+function noiseBuffer(ctx){
+  if(noiseCache.has(ctx))return noiseCache.get(ctx);
+  var len=ctx.sampleRate*1.5,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+  for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+  noiseCache.set(ctx,buf);return buf;
+}
+function impulse(ctx,seconds,decay){
+  var len=Math.floor(ctx.sampleRate*seconds),buf=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(var c=0;c<2;c++){var d=buf.getChannelData(c);
+    for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay);}
+  return buf;
+}
+function distCurve(amount){
+  var n=256,curve=new Float32Array(n),k=1+amount*60;
+  for(var i=0;i<n;i++){var x=i*2/n-1;curve[i]=(3+k)*x/(3+k*Math.abs(x))}
+  return curve;
+}
+function buildGraph(ctx,destination,styleKey,masterVol){
+  var st=STYLES[styleKey];
+  var master=ctx.createGain();master.gain.value=masterVol;
+  var limiter=ctx.createDynamicsCompressor();
+  limiter.threshold.value=-3;limiter.knee.value=0;limiter.ratio.value=20;
+  limiter.attack.value=0.002;limiter.release.value=0.18;
+  master.connect(limiter);limiter.connect(destination);
+  var verb=ctx.createConvolver();verb.buffer=impulse(ctx,1.8,2.6);
+  var verbGain=ctx.createGain();verbGain.gain.value=st.verb;
+  verb.connect(verbGain);verbGain.connect(master);
+  var delay=ctx.createDelay(1);delay.delayTime.value=60/effBpm()*0.75;
+  var fb=ctx.createGain();fb.gain.value=0.32;
+  var delayGain=ctx.createGain();delayGain.gain.value=0.16;
+  delay.connect(fb);fb.connect(delay);delay.connect(delayGain);delayGain.connect(master);
+  var session=ctx.createGain();session.connect(master);
+  var anySolo=Object.keys(state.tracks).some(function(t){return state.tracks[t].solo});
+  var tracks={};
+  Object.keys(state.tracks).forEach(function(t){
+    var cfg=state.tracks[t];
+    var g=ctx.createGain();
+    var audible=!cfg.mute&&(!anySolo||cfg.solo);
+    g.gain.value=audible?cfg.vol*(t==="melody"?state.leadVol:1):0;
+    var pan=ctx.createStereoPanner?ctx.createStereoPanner():ctx.createGain();
+    if(pan.pan)pan.pan.value=cfg.pan;
+    g.connect(pan);pan.connect(session);
+    var send=ctx.createGain();send.gain.value=t==="drums"?0.25:0.7;
+    pan.connect(send);send.connect(verb);
+    if(t==="melody"||t==="comp"){var ds=ctx.createGain();ds.gain.value=0.5;pan.connect(ds);ds.connect(delay)}
+    tracks[t]=g;
+  });
+  return {master:master,session:session,tracks:tracks,limiter:limiter};
+}
+function envGain(ctx,t,peak,attack,decayTo,dur){
+  var g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(Math.max(peak,0.0002),t+attack);
+  if(decayTo!==null&&decayTo!==undefined)
+    g.gain.exponentialRampToValueAtTime(Math.max(decayTo,0.0002),t+Math.min(dur,attack+0.35));
+  g.gain.setValueAtTime(Math.max(decayTo||peak,0.0002),Math.max(t+attack,t+dur-0.06));
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur+0.08);
+  return g;
+}
+function osc(ctx,type,freq,t,dur,bend){
+  var o=ctx.createOscillator();o.type=type;
+  if(bend){o.frequency.setValueAtTime(freq*Math.pow(2,bend/12),t);
+    o.frequency.exponentialRampToValueAtTime(freq,t+Math.min(0.22,dur*0.5));}
+  else o.frequency.setValueAtTime(freq,t);
+  o.start(t);o.stop(t+dur+0.15);return o;
+}
+function vibrato(ctx,o,t,rate,depthHz){
+  var lfo=ctx.createOscillator();lfo.frequency.value=rate;
+  var g=ctx.createGain();g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(depthHz,t+0.25);
+  lfo.connect(g);g.connect(o.frequency);lfo.start(t);lfo.stop(t+3);
+}
+function playNote(ctx,dest,e,t,secPerBeat,styleKey){
+  var dur=Math.max(0.08,e.dur*secPerBeat),f=midiFreq(e.midi),v=e.vel,inst=e.inst;
+  var out=ctx.createGain();out.connect(dest);
+  function tone(type,freq,peak,attack,decayTo,filterType,filterFreq,detune){
+    var o=osc(ctx,type,freq,t,dur,e.bend);
+    if(detune)o.detune.value=detune;
+    var g=envGain(ctx,t,peak,attack,decayTo,dur);
+    if(filterType){var fl=ctx.createBiquadFilter();fl.type=filterType;
+      fl.frequency.value=filterFreq;o.connect(fl);fl.connect(g);}
+    else o.connect(g);
+    g.connect(out);return o;
+  }
+  switch(inst){
+    case "piano":
+      tone("triangle",f,v*0.55,0.004,v*0.12);tone("sine",f*2,v*0.22,0.004,0.001);
+      tone("sine",f*3,v*0.07,0.004,0.001);break;
+    case "keys":
+      tone("square",f,v*0.16,0.005,v*0.05,"lowpass",2600);tone("sine",f*2,v*0.14,0.005,0.001);break;
+    case "guitarClean":case "ukulele":
+      tone("sawtooth",f,v*(inst==="ukulele"?0.2:0.3),0.003,v*0.05,"lowpass",inst==="ukulele"?4200:3000);
+      tone("triangle",f,v*0.3,0.003,v*0.06);break;
+    case "guitarDrive":case "guitarLead":case "bassDrive":{
+      var sh=ctx.createWaveShaper();sh.curve=distCurve(STYLES[styleKey].drive);
+      var fl2=ctx.createBiquadFilter();fl2.type="lowpass";
+      fl2.frequency.value=inst==="bassDrive"?900:3400;
+      var g2=envGain(ctx,t,v*(inst==="guitarLead"?0.4:0.34),0.004,
+        inst==="guitarLead"?v*0.24:v*0.1,dur);
+      var o2=osc(ctx,"sawtooth",f,t,dur,e.bend);
+      o2.connect(sh);sh.connect(fl2);fl2.connect(g2);g2.connect(out);
+      if(inst==="guitarLead")vibrato(ctx,o2,t,5.2,f*0.008);
+      break;}
+    case "harmonica":{
+      var o3=tone("square",f,v*0.3,0.03,v*0.24,"bandpass",Math.max(700,f*1.6));
+      tone("sawtooth",f,v*0.14,0.03,v*0.1,"lowpass",2400);
+      vibrato(ctx,o3,t,5.6,f*0.01);break;}
+    case "flute":{
+      var o4=tone("sine",f,v*0.5,0.05,v*0.38);tone("sine",f*2,v*0.1,0.05,v*0.06);
+      vibrato(ctx,o4,t,5.4,f*0.007);
+      var nb=ctx.createBufferSource();nb.buffer=noiseBuffer(ctx);
+      var nf=ctx.createBiquadFilter();nf.type="bandpass";nf.frequency.value=f*2;
+      var ng=envGain(ctx,t,v*0.05,0.05,v*0.02,dur);
+      nb.connect(nf);nf.connect(ng);ng.connect(out);nb.start(t);nb.stop(t+dur+0.1);break;}
+    case "violin":case "strings":{
+      var atk=inst==="violin"?0.09:0.35;
+      var o5=tone("sawtooth",f,v*(inst==="violin"?0.3:0.16),atk,v*0.2,"lowpass",2600,-6);
+      tone("sawtooth",f,v*(inst==="violin"?0.22:0.16),atk,v*0.18,"lowpass",2400,6);
+      if(inst==="violin")vibrato(ctx,o5,t,5.8,f*0.009);break;}
+    case "organ":
+      tone("sine",f,v*0.32,0.03,v*0.28);tone("sine",f*2,v*0.16,0.03,v*0.13);
+      tone("sine",f*3,v*0.07,0.03,v*0.05);break;
+    case "synthLead":{
+      var o6=tone("sawtooth",f,v*0.3,0.01,v*0.2,"lowpass",3200);
+      tone("square",f/2,v*0.1,0.01,v*0.07,"lowpass",1400);
+      vibrato(ctx,o6,t,5,f*0.006);break;}
+    case "synthArp":
+      tone("square",f,v*0.18,0.004,v*0.04,"lowpass",3800);break;
+    case "synthPad":
+      tone("sawtooth",f,v*0.14,0.4,v*0.11,"lowpass",1500,-9);
+      tone("sawtooth",f,v*0.14,0.4,v*0.11,"lowpass",1500,9);break;
+    case "voiceGuide":{
+      /* Suara panduan sintesis vokal "aa", tanpa lirik */
+      var src=osc(ctx,"sawtooth",f,t,dur,e.bend);
+      vibrato(ctx,src,t,5.3,f*0.009);
+      var vg=envGain(ctx,t,v*0.6,0.07,v*0.45,dur);
+      [730,1090,2440].forEach(function(ff,i){
+        var bp=ctx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=ff;bp.Q.value=6;
+        var fg=ctx.createGain();fg.gain.value=[1,0.55,0.18][i];
+        src.connect(bp);bp.connect(fg);fg.connect(vg);});
+      vg.connect(out);break;}
+    case "bass":case "bassSynth":
+      tone("sine",f,v*0.75,0.006,v*0.4);
+      tone(inst==="bassSynth"?"sawtooth":"triangle",f,v*0.32,0.006,v*0.12,"lowpass",
+        inst==="bassSynth"?700:900);break;
+    default:
+      tone("triangle",f,v*0.45,0.01,v*0.2);
+  }
+}
+function playDrum(ctx,dest,e,t){
+  var v=e.vel,d=e.drum;
+  function noise(peak,dur,filterType,freq,q){
+    var src=ctx.createBufferSource();src.buffer=noiseBuffer(ctx);
+    src.playbackRate.value=0.9+Math.random()*0.2;
+    var fl=ctx.createBiquadFilter();fl.type=filterType;fl.frequency.value=freq;
+    if(q)fl.Q.value=q;
+    var g=ctx.createGain();g.gain.setValueAtTime(peak,t);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    src.connect(fl);fl.connect(g);g.connect(dest);
+    src.start(t,Math.random()*0.5);src.stop(t+dur+0.05);
+  }
+  function drumTone(f0,f1,peak,dur){
+    var o=ctx.createOscillator();o.type="sine";
+    o.frequency.setValueAtTime(f0,t);
+    o.frequency.exponentialRampToValueAtTime(Math.max(f1,20),t+dur*0.8);
+    var g=ctx.createGain();g.gain.setValueAtTime(peak,t);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+0.05);
+  }
+  switch(d){
+    case "kick":drumTone(150,42,v*0.95,0.26);noise(v*0.12,0.03,"highpass",1200);break;
+    case "snare":noise(v*0.55,0.16,"bandpass",1900,0.8);drumTone(190,120,v*0.3,0.1);break;
+    case "ghost":noise(v*0.4,0.09,"bandpass",1900,0.8);break;
+    case "clap":noise(v*0.5,0.2,"bandpass",1200,1.6);break;
+    case "hat":noise(v*0.5,0.05,"highpass",7500);break;
+    case "openHat":noise(v*0.45,0.32,"highpass",7500);break;
+    case "ride":noise(v*0.4,0.35,"highpass",6200);noise(v*0.2,0.12,"bandpass",8400,8);break;
+    case "shaker":noise(v*0.42,0.09,"bandpass",5200,1.2);break;
+    case "rim":noise(v*0.5,0.045,"bandpass",2600,4);drumTone(420,300,v*0.18,0.05);break;
+    case "tomLow":drumTone(165,82,v*0.8,0.3);noise(v*0.1,0.05,"lowpass",900);break;
+    case "tomHigh":drumTone(240,128,v*0.7,0.24);noise(v*0.1,0.04,"lowpass",1200);break;
+    case "crash":noise(v*0.5,1.1,"highpass",5200);break;
+  }
+}
+function scheduleEvent(ctx,graph,e,when,secPerBeat,styleKey){
+  var dest=graph.tracks[e.track];if(!dest)return;
+  if(e.kind==="drum")playDrum(ctx,dest,e,when);
+  else playNote(ctx,dest,e,when,secPerBeat,styleKey);
+}
+
+/* ============ Playback & transport A/B ============ */
+var AC=null,analyser=null;
+var play={playing:false,mode:"new",graph:null,events:[],totalBeats:0,secPerBeat:0.5,
+  startCtxTime:0,startBeat:0,timer:null,raf:null,ptr:0,guideSrc:null,origSrc:null,pausedBeat:0};
+function ensureCtx(){
+  if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();
+    analyser=AC.createAnalyser();analyser.fftSize=256;}
+  if(AC.state==="suspended")AC.resume();
+  return AC;
+}
+function masterVol(){return parseFloat($("masterRange").value)/100*0.95}
+function currentBeat(){
+  if(!play.playing)return play.pausedBeat;
+  return play.startBeat+(AC.currentTime-play.startCtxTime)/play.secPerBeat;
+}
+function stopPlayback(keepPos){
+  if(play.timer)clearInterval(play.timer);
+  if(play.raf)cancelAnimationFrame(play.raf);
+  play.timer=null;play.raf=null;
+  if(keepPos)play.pausedBeat=clamp(currentBeat(),0,play.totalBeats||0);
+  else play.pausedBeat=0;
+  if(play.graph&&AC){try{play.graph.session.gain.setTargetAtTime(0,AC.currentTime,0.03);
+    var g=play.graph;setTimeout(function(){try{g.session.disconnect()}catch(e){}},250);}catch(e){}}
+  [play.guideSrc,play.origSrc].forEach(function(s){if(s)try{s.stop()}catch(e){}});
+  play.guideSrc=null;play.origSrc=null;play.graph=null;play.playing=false;
+  $("playBtn").textContent="▶";drawMeter(0);updatePosUI(play.pausedBeat);
+}
+function startPlayback(fromBeat){
+  ensureCtx();
+  stopPlayback(false);
+  var mode=state.ab;
+  var styleKey=mode==="orig"?"rock":state.style;
+  var bpm=mode==="orig"?state.song.baseBpm:effBpm();
+  play.mode=mode;play.secPerBeat=60/bpm;
+  var gen;
+  if(mode==="orig"&&state.audioBuffer){
+    gen={events:[],totalBeats:state.audioBuffer.duration/play.secPerBeat};
+  }else{
+    gen=generateEvents(styleKey);
+    if(mode==="orig"){ /* contoh bawaan: aransemen rock penuh */
+      var saveLen=$("lengthSelect").value;
+      gen=generateEvents("rock");
+    }
+  }
+  play.events=gen.events;play.totalBeats=gen.totalBeats;
+  fromBeat=clamp(fromBeat||0,0,Math.max(0,play.totalBeats-0.01));
+  play.graph=buildGraph(AC,analyser,styleKey,masterVol());
+  analyser.disconnect();analyser.connect(AC.destination);
+  play.startBeat=fromBeat;play.startCtxTime=AC.currentTime+0.08;play.ptr=0;
+  while(play.ptr<play.events.length&&play.events[play.ptr].start<fromBeat-0.001)play.ptr++;
+  /* Audio asli: mode A, atau panduan di mode B */
+  var offset=parseFloat($("offsetInput").value)||0;
+  if(state.audioBuffer&&(mode==="orig"||document.querySelector('input[name=guide]:checked').value==="on")){
+    var src=AC.createBufferSource();src.buffer=state.audioBuffer;
+    var g=AC.createGain();
+    if(mode==="orig"){src.playbackRate.value=1;g.gain.value=0.95;}
+    else{src.playbackRate.value=effBpm()/state.origBpm;
+      g.gain.value=parseFloat($("guideVol").value)/100;}
+    src.connect(g);g.connect(play.graph.session);
+    var origOffset=offset+fromBeat*60/state.origBpm;
+    if(origOffset<state.audioBuffer.duration)
+      src.start(play.startCtxTime,origOffset);
+    if(mode==="orig")play.origSrc=src;else play.guideSrc=src;
+  }
+  play.playing=true;$("playBtn").textContent="⏸";
+  play.timer=setInterval(scheduleAhead,25);scheduleAhead();
+  play.raf=requestAnimationFrame(tickUI);
+}
+function scheduleAhead(){
+  if(!play.playing)return;
+  var aheadBeat=currentBeat()+0.16/play.secPerBeat;
+  var styleKey=play.mode==="orig"?"rock":state.style;
+  while(play.ptr<play.events.length&&play.events[play.ptr].start<=aheadBeat){
+    var e=play.events[play.ptr++];
+    var when=play.startCtxTime+(e.start-play.startBeat)*play.secPerBeat;
+    if(when>=AC.currentTime-0.02)scheduleEvent(AC,play.graph,e,Math.max(when,AC.currentTime),play.secPerBeat,styleKey);
+  }
+}
+function tickUI(){
+  if(!play.playing)return;
+  var beat=currentBeat();
+  if(beat>=play.totalBeats){
+    var loop=$("loopCheck").checked||$("lengthSelect").value==="loop4";
+    if(loop){startPlayback(0);return}
+    stopPlayback(false);return;
+  }
+  updatePosUI(beat);drawMeterFromAnalyser();drawWave(beat);
+  play.raf=requestAnimationFrame(tickUI);
+}
+function updatePosUI(beat){
+  var bpb=beatsPerBar();
+  var bar=Math.floor(beat/bpb)+1;
+  var spb=play.playing?play.secPerBeat:60/(state.ab==="orig"?state.song.baseBpm:effBpm());
+  var totBeats=play.playing?play.totalBeats:
+    (state.ab==="orig"&&state.audioBuffer?state.audioBuffer.duration/spb:
+     totalBeats(state.ab==="orig"?"rock":state.style));
+  var sec=beat*spb,totalSec=totBeats*spb;
+  $("posLabel").textContent="Birama "+bar+" · "+fmtTime(sec)+" / "+fmtTime(totalSec);
+  var pct=totBeats?clamp(beat/totBeats*100,0,100):0;
+  $("progressFill").style.width=pct+"%";
+  $("progressBar").setAttribute("aria-valuenow",Math.round(pct));
+}
+function drawMeter(level){
+  var c=$("meter"),x=c.getContext("2d");
+  x.clearRect(0,0,c.width,c.height);
+  x.fillStyle="#232633";x.fillRect(0,0,c.width,c.height);
+  var w=clamp(level,0,1)*c.width;
+  x.fillStyle=level>0.92?"#f26d6d":(level>0.7?"#f0a832":"#2dd4bf");
+  x.fillRect(0,0,w,c.height);
+}
+function drawMeterFromAnalyser(){
+  if(!analyser){drawMeter(0);return}
+  var data=new Uint8Array(analyser.fftSize);
+  analyser.getByteTimeDomainData(data);
+  var peak=0;for(var i=0;i<data.length;i++)peak=Math.max(peak,Math.abs(data[i]-128)/128);
+  drawMeter(peak);
+}
+
+/* ============ Waveform ============ */
+var wavePeaks=null;
+function computePeaks(buf){
+  var ch=buf.getChannelData(0),N=450,peaks=[],step=Math.floor(ch.length/N);
+  for(var i=0;i<N;i++){var m=0;for(var j=0;j<step;j+=Math.max(1,Math.floor(step/60))){
+    m=Math.max(m,Math.abs(ch[i*step+j]||0))}peaks.push(m)}
+  return peaks;
+}
+function drawWave(beat){
+  var c=$("wave"),x=c.getContext("2d"),W=c.width,H=c.height;
+  x.clearRect(0,0,W,H);x.fillStyle="#14161c";x.fillRect(0,0,W,H);
+  if(!wavePeaks){
+    /* contoh bawaan: gambar riff sebagai batang not */
+    x.fillStyle="#333748";
+    state.song.melody.forEach(function(n){
+      var px=n.start/(state.song.chords.length*4)*W;
+      var py=H-((n.midi-55)/30)*H;
+      x.fillStyle="#f0a832";x.fillRect(px,py-4,Math.max(6,n.dur/(state.song.chords.length*4)*W),8);
+    });
+    x.fillStyle="#a7abba";x.font="22px sans-serif";
+    x.fillText("Contoh rock bawaan — pola not riff (bukan file audio)",18,42);
+  }else{
+    x.fillStyle="#2dd4bf";
+    var bw=W/wavePeaks.length;
+    wavePeaks.forEach(function(p,i){
+      var h=Math.max(2,p*(H-16));x.fillRect(i*bw,(H-h)/2,Math.max(1,bw-1),h);});
+  }
+  if(beat!==undefined&&play.totalBeats){
+    var px2=clamp(beat/play.totalBeats,0,1)*W;
+    x.fillStyle="#f0a832";x.fillRect(px2,0,3,H);
+  }
+}
+
+/* ============ Render UI ============ */
+function renderStyles(){
+  var grid=$("styleGrid");grid.innerHTML="";
+  STYLE_ORDER.forEach(function(k){
+    var st=STYLES[k],b=document.createElement("button");
+    b.type="button";b.className="styleBtn"+(k===state.style?" sel":"");
+    b.setAttribute("role","radio");b.setAttribute("aria-checked",k===state.style?"true":"false");
+    b.innerHTML="<b>"+esc(st.name)+"</b><span>"+esc(st.desc)+"</span>";
+    b.onclick=function(){selectStyle(k,true)};
+    grid.appendChild(b);
+  });
+  $("styleDesc").textContent="Gaya terpilih: "+STYLES[state.style].name+" — "+STYLES[state.style].desc+
+    " Lead: "+LEAD_NAMES[leadInstrument(state.style)]+".";
+  $("blues12Wrap").style.display=state.style==="blues"?"block":"none";
+}
+function selectStyle(k,suggestTempo){
+  var wasPlaying=play.playing,pos=currentBeat();
+  state.style=k;
+  if(suggestTempo){
+    $("bpmInput").value=Math.round(state.song.baseBpm*STYLES[k].bpmF);
+    $("swingRange").value=STYLES[k].swing;
+    $("swingVal").textContent=STYLES[k].swing+"%";
+  }
+  renderStyles();renderMixer();renderSummary();updatePosUI(play.pausedBeat);
+  if(wasPlaying&&state.ab==="new")startPlayback(Math.min(pos,totalBeats(k)-0.01));
+}
+function renderChords(){
+  var wrap=$("chordChips");wrap.innerHTML="";
+  state.song.chords.forEach(function(ch,i){
+    var b=document.createElement("button");
+    b.type="button";b.className="chip"+(i===state.selBar?" sel":"");
+    b.innerHTML="<small>Birama "+(i+1)+"</small>"+esc(chordName(ch));
+    b.onclick=function(){state.selBar=i;renderChords()};
+    wrap.appendChild(b);
+  });
+  var ch=state.song.chords[state.selBar];
+  if(ch){$("chordEditLabel").textContent="Birama "+(state.selBar+1)+":";
+    $("chordRootSel").value=String(ch.root);$("chordQualSel").value=ch.q;}
+}
+function renderMixer(){
+  var st=STYLES[state.style];
+  var names={melody:LEAD_NAMES[leadInstrument(state.style)],comp:st.compName,
+    bass:"Bass",drums:"Drum",pad:st.padName};
+  var wrap=$("mixer");wrap.innerHTML="";
+  Object.keys(TRACK_LABELS).forEach(function(t){
+    var cfg=state.tracks[t],row=document.createElement("div");
+    row.className="mixerRow";
+    row.innerHTML='<div class="tname">'+TRACK_LABELS[t]+'<small>'+esc(names[t])+'</small></div>';
+    var mb=document.createElement("button");mb.type="button";
+    mb.className="tgl mute"+(cfg.mute?" on":"");mb.textContent="M";
+    mb.title="Mute "+TRACK_LABELS[t];mb.setAttribute("aria-label",mb.title);
+    mb.onclick=function(){cfg.mute=!cfg.mute;renderMixer();refreshIfPlaying()};
+    var sb=document.createElement("button");sb.type="button";
+    sb.className="tgl solo"+(cfg.solo?" on":"");sb.textContent="S";
+    sb.title="Solo "+TRACK_LABELS[t];sb.setAttribute("aria-label",sb.title);
+    sb.onclick=function(){cfg.solo=!cfg.solo;renderMixer();refreshIfPlaying()};
+    row.appendChild(mb);row.appendChild(sb);
+    var sliders=document.createElement("div");sliders.className="sliders";
+    sliders.innerHTML='<div><label>Volume '+Math.round(cfg.vol*100)+'%</label>'+
+      '<input type="range" min="0" max="120" value="'+Math.round(cfg.vol*100)+'" aria-label="Volume '+TRACK_LABELS[t]+'"></div>'+
+      '<div><label>Pan '+(cfg.pan===0?"tengah":(cfg.pan<0?"kiri "+Math.round(-cfg.pan*100):"kanan "+Math.round(cfg.pan*100)))+'</label>'+
+      '<input type="range" min="-100" max="100" value="'+Math.round(cfg.pan*100)+'" aria-label="Pan '+TRACK_LABELS[t]+'"></div>';
+    var inputs=sliders.querySelectorAll("input");
+    inputs[0].oninput=function(){cfg.vol=parseFloat(this.value)/100;
+      sliders.querySelectorAll("label")[0].textContent="Volume "+this.value+"%";applyLiveMixer()};
+    inputs[1].oninput=function(){cfg.pan=parseFloat(this.value)/100;applyLiveMixer()};
+    inputs[1].onchange=function(){renderMixer()};
+    row.appendChild(sliders);wrap.appendChild(row);
+  });
+}
+function applyLiveMixer(){
+  if(!play.playing||!play.graph||!AC)return;
+  var anySolo=Object.keys(state.tracks).some(function(t){return state.tracks[t].solo});
+  Object.keys(state.tracks).forEach(function(t){
+    var cfg=state.tracks[t];
+    var audible=!cfg.mute&&(!anySolo||cfg.solo);
+    play.graph.tracks[t].gain.setTargetAtTime(
+      audible?cfg.vol*(t==="melody"?state.leadVol:1):0,AC.currentTime,0.03);
+  });
+}
+function refreshIfPlaying(){
+  applyLiveMixer();
+}
+function renderStats(){
+  $("statBpm").innerHTML=Math.round(state.song.baseBpm)+" <small>BPM</small>";
+  $("statKey").textContent=NOTE_NAMES[state.song.keyRoot]+" "+(state.song.mode==="major"?"mayor":"minor");
+  $("statBars").textContent=state.song.chords.length;
+  $("statNotes").textContent=state.song.melody.length;
+  $("baseBpmLabel").textContent="asli "+Math.round(state.song.baseBpm);
+  $("keySelect").value=String(state.song.keyRoot);
+  $("modeSelect").value=state.song.mode;
+}
+function summaryText(){
+  var st=STYLES[state.style],chords=effectiveChords(state.style);
+  var lines=[];
+  lines.push("PENGUBAH GAYA LAGU — RINGKASAN ARANSEMEN");
+  lines.push("Judul: "+($("titleInput").value||"-"));
+  lines.push("Gaya tujuan: "+st.name+" ("+st.desc+")");
+  lines.push("Lead melodi: "+LEAD_NAMES[leadInstrument(state.style)]+
+    " (instrumen pengganti suara asli, volume lead "+Math.round(state.leadVol*100)+"%)");
+  lines.push("Tempo asli: "+Math.round(state.song.baseBpm)+" BPM → tempo hasil: "+effBpm()+" BPM");
+  lines.push("Nada dasar: "+NOTE_NAMES[state.song.keyRoot]+" "+(state.song.mode==="major"?"mayor":"minor")+
+    " · Birama: "+$("sigSelect").selectedOptions[0].textContent+
+    " · Transpose: "+(state.transpose>0?"+":"")+state.transpose+" setengah nada");
+  lines.push("Swing: "+$("swingRange").value+"% · Intensitas gaya: "+$("intensityRange").value+
+    "% · Humanize: "+$("humanRange").value+"% · Variasi pola #"+state.seed);
+  if(state.style==="blues"&&$("blues12Check").checked)
+    lines.push("Pola: 12-bar blues I7–IV7–V7");
+  lines.push("Akor per birama ("+chords.length+" birama):");
+  for(var i=0;i<chords.length;i+=4)
+    lines.push("  "+chords.slice(i,i+4).map(function(c,j){
+      return (i+j+1)+"."+chordName({root:(c.root+state.transpose+12)%12,q:c.q})}).join("  "));
+  lines.push("Catatan: aransemen ulang sintesis browser dari perkiraan tempo/nada/akor/melodi,");
+  lines.push("bukan pemisahan stem AI dan bukan rekaman penyanyi asli.");
+  return lines.join("\n");
+}
+function renderSummary(){$("summaryPre").textContent=summaryText()}
+
+/* ============ Analisis audio di browser ============ */
+function fft(re,im){
+  var n=re.length;
+  for(var i=1,j=0;i<n;i++){var bit=n>>1;
+    for(;j&bit;bit>>=1)j^=bit;j^=bit;
+    if(i<j){var tr=re[i];re[i]=re[j];re[j]=tr;var ti=im[i];im[i]=im[j];im[j]=ti;}}
+  for(var len=2;len<=n;len<<=1){
+    var ang=-2*Math.PI/len,wr=Math.cos(ang),wi=Math.sin(ang);
+    for(var i2=0;i2<n;i2+=len){var cwr=1,cwi=0;
+      for(var k=0;k<len/2;k++){
+        var ur=re[i2+k],ui=im[i2+k];
+        var vr=re[i2+k+len/2]*cwr-im[i2+k+len/2]*cwi;
+        var vi=re[i2+k+len/2]*cwi+im[i2+k+len/2]*cwr;
+        re[i2+k]=ur+vr;im[i2+k]=ui+vi;
+        re[i2+k+len/2]=ur-vr;im[i2+k+len/2]=ui-vi;
+        var nwr=cwr*wr-cwi*wi;cwi=cwr*wi+cwi*wr;cwr=nwr;}}}
+}
+function monoData(buf,maxSec){
+  var sr=buf.sampleRate,len=Math.min(buf.length,Math.floor(sr*maxSec));
+  var out=new Float32Array(len);
+  for(var c=0;c<buf.numberOfChannels;c++){var d=buf.getChannelData(c);
+    for(var i=0;i<len;i++)out[i]+=d[i]/buf.numberOfChannels;}
+  return {data:out,sr:sr};
+}
+function estimateTempo(data,sr){
+  var hop=512,win=1024,frames=Math.floor((data.length-win)/hop);
+  if(frames<40)return 100;
+  var env=new Float32Array(frames),prev=0;
+  for(var i=0;i<frames;i++){var e=0;
+    for(var j=0;j<win;j+=4){var s=data[i*hop+j];e+=s*s}
+    e=Math.sqrt(e/(win/4));env[i]=Math.max(0,e-prev);prev=e;}
+  var fps=sr/hop,best=100,bestScore=-1;
+  for(var bpm=50;bpm<=180;bpm++){
+    var lag=Math.round(60/bpm*fps),score=0,count=0;
+    for(var t=0;t+lag<frames;t++){score+=env[t]*env[t+lag];count++}
+    score/=Math.max(count,1);
+    var weight=1-Math.abs(bpm-105)/260; /* sedikit preferensi tempo tengah */
+    if(score*weight>bestScore){bestScore=score*weight;best=bpm}
+  }
+  return best;
+}
+function chromaFrames(data,sr){
+  var N=8192,hop=4096,frames=[];
+  var re=new Float64Array(N),im=new Float64Array(N);
+  for(var start=0;start+N<=data.length;start+=hop){
+    for(var i=0;i<N;i++){var w=0.5-0.5*Math.cos(2*Math.PI*i/(N-1));
+      re[i]=data[start+i]*w;im[i]=0;}
+    fft(re,im);
+    var chroma=new Float64Array(12);
+    for(var bin=2;bin<N/2;bin++){
+      var freq=bin*sr/N;if(freq<55||freq>4200)continue;
+      var mag=Math.sqrt(re[bin]*re[bin]+im[bin]*im[bin]);
+      var midi=Math.round(69+12*Math.log2(freq/440));
+      chroma[((midi%12)+12)%12]+=mag;
+    }
+    frames.push({t:start/sr,chroma:chroma});
+  }
+  return frames;
+}
+var KEY_PROFILE_MAJ=[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88];
+var KEY_PROFILE_MIN=[6.33,2.68,3.52,5.38,2.60,3.53,2.54,4.75,3.98,2.69,3.34,3.17];
+function estimateKey(globalChroma){
+  var best={root:0,mode:"major",score:-1e9};
+  [["major",KEY_PROFILE_MAJ],["minor",KEY_PROFILE_MIN]].forEach(function(pair){
+    for(var r=0;r<12;r++){var s=0;
+      for(var i=0;i<12;i++)s+=globalChroma[(r+i)%12]*pair[1][i];
+      if(s>best.score)best={root:r,mode:pair[0],score:s};}});
+  return best;
+}
+function chordForChroma(chroma){
+  var best={root:0,q:"maj",score:-1};
+  Object.keys(QUAL).forEach(function(q){
+    for(var r=0;r<12;r++){
+      var s=0,norm=0;
+      for(var i=0;i<12;i++){var inChord=QUAL[q].iv.indexOf(i)>=0;
+        s+=chroma[(r+i)%12]*(inChord?1:-0.35);norm+=chroma[(r+i)%12];}
+      s/=Math.max(norm,1e-9);
+      if(s>best.score)best={root:r,q:q,score:s};
+    }});
+  return {root:best.root,q:best.q};
+}
+function estimateMelody(data,sr,bpm,offset){
+  /* Turunkan sample 4x, autokorelasi per frame */
+  var factor=4,sr4=sr/factor,len4=Math.floor(data.length/factor);
+  var d4=new Float32Array(len4);
+  for(var i=0;i<len4;i++){var s=0;for(var j=0;j<factor;j++)s+=data[i*factor+j];d4[i]=s/factor}
+  var frame=512,hop=256,minLag=Math.floor(sr4/1000),maxLag=Math.floor(sr4/70);
+  var pitches=[];
+  for(var start=0;start+frame<len4;start+=hop){
+    var rms=0;for(var k=0;k<frame;k++)rms+=d4[start+k]*d4[start+k];
+    rms=Math.sqrt(rms/frame);
+    if(rms<0.02){pitches.push(0);continue}
+    var bestLag=-1,bestCorr=0;
+    for(var lag=minLag;lag<=maxLag;lag++){
+      var corr=0,normA=0,normB=0;
+      for(var n=0;n<frame-lag;n++){
+        corr+=d4[start+n]*d4[start+n+lag];
+        normA+=d4[start+n]*d4[start+n];normB+=d4[start+n+lag]*d4[start+n+lag];}
+      corr/=Math.sqrt(normA*normB)+1e-9;
+      if(corr>bestCorr){bestCorr=corr;bestLag=lag}
+    }
+    if(bestLag>0&&bestCorr>0.55){
+      var freq=sr4/bestLag;
+      pitches.push(Math.round(69+12*Math.log2(freq/440)));
+    }else pitches.push(0);
+  }
+  /* Median filter 5 */
+  var smooth=pitches.map(function(p,i){
+    var win=pitches.slice(Math.max(0,i-2),i+3).filter(function(x){return x>0}).sort(function(a,b){return a-b});
+    return win.length?win[Math.floor(win.length/2)]:0;});
+  var secPerFrame=hop/sr4,secPerBeat=60/bpm,notes=[],cur=null;
+  smooth.forEach(function(m,i){
+    var t=i*secPerFrame-offset;
+    if(m>0&&cur&&cur.midi===m){cur.end=t+secPerFrame}
+    else{
+      if(cur)notes.push(cur);
+      cur=m>0?{midi:m,start:t,end:t+secPerFrame}:null;
+    }});
+  if(cur)notes.push(cur);
+  var out=[];
+  notes.forEach(function(n){
+    if(n.end-n.start<0.11||n.start<-0.1)return;
+    var startBeat=Math.max(0,Math.round(n.start/secPerBeat*4)/4);
+    var durBeat=Math.max(0.25,Math.round((n.end-n.start)/secPerBeat*4)/4);
+    var midi=clamp(n.midi,48,86);
+    var last=out[out.length-1];
+    if(last&&startBeat<last.start+last.dur){
+      if(last.midi===midi){last.dur=Math.max(last.dur,startBeat+durBeat-last.start);return}
+      startBeat=last.start+last.dur;if(durBeat<0.25)return;}
+    out.push({start:startBeat,dur:durBeat,midi:midi,vel:0.9});
+  });
+  return out.slice(0,800);
+}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+async function analyzeBuffer(){
+  if(!state.audioBuffer)return;
+  var btn=$("analyzeBtn");btn.disabled=true;
+  var status=$("anaStatus");status.className="status";
+  try{
+    var offset=parseFloat($("offsetInput").value)||0;
+    status.textContent="Menganalisis tempo…";await sleep(30);
+    var m=monoData(state.audioBuffer,90);
+    var bpm=estimateTempo(m.data,m.sr);
+    status.textContent="Tempo perkiraan "+bpm+" BPM. Menganalisis nada dasar & akor…";await sleep(30);
+    var frames=chromaFrames(m.data,m.sr);
+    var global=new Float64Array(12);
+    frames.forEach(function(f){for(var i=0;i<12;i++)global[i]+=f.chroma[i]});
+    var key=estimateKey(global);
+    var bpb=beatsPerBar(),barDur=bpb*60/bpm;
+    var usableDur=Math.min(state.audioBuffer.duration-offset,90);
+    var bars=clamp(Math.floor(usableDur/barDur),1,64);
+    var chords=[];
+    for(var b=0;b<bars;b++){
+      var bc=new Float64Array(12),t0=offset+b*barDur,t1=t0+barDur;
+      frames.forEach(function(f){if(f.t>=t0&&f.t<t1)
+        for(var i=0;i<12;i++)bc[i]+=f.chroma[i]});
+      chords.push(chordForChroma(bc));
+    }
+    status.textContent="Nada dasar perkiraan "+NOTE_NAMES[key.root]+" "+
+      (key.mode==="major"?"mayor":"minor")+". Mendeteksi melodi dominan…";await sleep(30);
+    var melody=estimateMelody(m.data,m.sr,bpm,offset);
+    state.song.baseBpm=bpm;state.origBpm=bpm;
+    state.song.keyRoot=key.root;state.song.mode=key.mode;
+    state.song.chords=chords;state.song.melody=melody;state.song.source="upload";
+    state.selBar=0;state.transpose=0;$("transposeVal").textContent="0";
+    $("bpmInput").value=Math.round(bpm*STYLES[state.style].bpmF);
+    renderStats();renderChords();renderSummary();updatePosUI(0);
+    status.textContent="Analisis selesai: tempo ±"+bpm+" BPM, nada dasar "+
+      NOTE_NAMES[key.root]+" "+(key.mode==="major"?"mayor":"minor")+", "+bars+
+      " birama akor, "+melody.length+" not melodi dominan. Ini perkiraan — koreksi tempo/akor bila perlu, lalu tekan putar (B) untuk mendengar gaya "+STYLES[state.style].name+".";
+  }catch(err){
+    status.className="status warn";
+    status.textContent="Analisis gagal: "+err.message+". Coba file audio lain atau periksa formatnya.";
+  }
+  btn.disabled=false;
+}
+
+/* ============ Sumber: demo, unggah, rekam ============ */
+function setDemo(){
+  stopPlayback(false);
+  state.song=demoSong();state.audioBuffer=null;wavePeaks=null;state.origBpm=132;
+  state.selBar=0;state.transpose=0;$("transposeVal").textContent="0";
+  $("titleInput").value=state.song.title;
+  $("analyzeBtn").disabled=true;
+  $("bpmInput").value=Math.round(132*STYLES[state.style].bpmF);
+  $("origInfo").textContent="Contoh bawaan: riff rock E minor 132 BPM, 8 birama. Tekan putar: A = versi rock asli, B = hasil gaya "+STYLES[state.style].name+".";
+  $("anaStatus").textContent="";
+  renderStats();renderChords();renderSummary();drawWave();updatePosUI(0);
+}
+async function loadAudioFile(file,label){
+  var status=$("anaStatus");status.className="status";
+  status.textContent="Membaca audio…";
+  try{
+    ensureCtx();
+    var buf=await file.arrayBuffer();
+    var audio=await AC.decodeAudioData(buf.slice(0));
+    stopPlayback(false);
+    state.audioBuffer=audio;wavePeaks=computePeaks(audio);
+    state.song.source="upload";
+    if(label)$("titleInput").value=label;
+    $("analyzeBtn").disabled=false;
+    $("origInfo").textContent="Audio asli: "+fmtTime(audio.duration)+" · "+
+      audio.numberOfChannels+" kanal · "+audio.sampleRate+" Hz. Tekan Analisis, atau langsung putar A untuk mendengar aslinya.";
+    drawWave();
+    await analyzeBuffer();
+  }catch(err){
+    status.className="status warn";
+    status.textContent="File tidak bisa dibaca sebagai audio ("+err.message+"). Coba WAV/MP3/M4A/OGG lain.";
+  }
+}
+var recorder=null,recChunks=[],recStream=null;
+async function toggleRecord(){
+  var btn=$("recBtn");
+  if(recorder&&recorder.state==="recording"){recorder.stop();return}
+  try{
+    recStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    recChunks=[];recorder=new MediaRecorder(recStream);
+    recorder.ondataavailable=function(e){if(e.data.size)recChunks.push(e.data)};
+    recorder.onstop=function(){
+      btn.classList.remove("on");btn.textContent="● Rekam mikrofon";
+      if(recStream)recStream.getTracks().forEach(function(t){t.stop()});
+      var blob=new Blob(recChunks,{type:recorder.mimeType||"audio/webm"});
+      loadAudioFile(blob,"Rekaman mikrofon "+new Date().toLocaleTimeString("id-ID"));
+    };
+    recorder.start();
+    btn.classList.add("on");btn.textContent="■ Berhenti merekam";
+    $("anaStatus").textContent="Merekam… nyanyikan atau mainkan melodinya, lalu tekan Berhenti.";
+  }catch(err){
+    $("anaStatus").className="status warn";
+    $("anaStatus").textContent="Mikrofon tidak bisa diakses ("+err.message+"). Izinkan mikrofon di browser, atau unggah file audio.";
+  }
+}
+
+/* ============ Ekspor WAV ============ */
+function encodeWav(buffer){
+  var ch=Math.min(2,buffer.numberOfChannels),sr=buffer.sampleRate,len=buffer.length;
+  var bytes=44+len*ch*2,ab=new ArrayBuffer(bytes),v=new DataView(ab);
+  function wstr(off,s){for(var i=0;i<s.length;i++)v.setUint8(off+i,s.charCodeAt(i))}
+  wstr(0,"RIFF");v.setUint32(4,bytes-8,true);wstr(8,"WAVE");wstr(12,"fmt ");
+  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*ch*2,true);v.setUint16(32,ch*2,true);
+  v.setUint16(34,16,true);wstr(36,"data");v.setUint32(40,len*ch*2,true);
+  var chans=[];for(var c=0;c<ch;c++)chans.push(buffer.getChannelData(c));
+  var off=44;
+  for(var i=0;i<len;i++)for(var c2=0;c2<ch;c2++){
+    var s=clamp(chans[c2][i],-1,1);
+    v.setInt16(off,s<0?s*0x8000:s*0x7FFF,true);off+=2;}
+  return new Blob([ab],{type:"audio/wav"});
+}
+async function renderWavBlob(){
+  var gen=generateEvents(state.style,true);
+  var secPerBeat=60/effBpm(),dur=gen.totalBeats*secPerBeat+1.2;
+  var sr=44100,ctx=new OfflineAudioContext(2,Math.ceil(dur*sr),sr);
+  var graph=buildGraph(ctx,ctx.destination,state.style,masterVol());
+  gen.events.forEach(function(e){
+    scheduleEvent(ctx,graph,e,0.05+e.start*secPerBeat,secPerBeat,state.style);});
+  var rendered=await ctx.startRendering();
+  return encodeWav(rendered);
+}
+
+/* ============ Ekspor MIDI multi-trek ============ */
+function vlq(n){var bytes=[n&0x7F];n>>=7;
+  while(n>0){bytes.unshift((n&0x7F)|0x80);n>>=7}return bytes}
+function buildMidiBytes(){
+  var PPQ=480,gen=generateEvents(state.style,true);
+  var programs={melody:{guitarLead:29,harmonica:22,piano:0,flute:73,violin:40,
+      synthLead:80,voiceGuide:53,guitarClean:27},
+    comp:0,bass:33,pad:48};
+  var lead=leadInstrument(state.style);
+  var trackProg={melody:programs.melody[lead]||0,comp:27,bass:33,pad:48,drums:0};
+  var trackChan={melody:0,comp:1,bass:2,pad:3,drums:9};
+  var drumMidi={kick:36,snare:38,ghost:38,clap:39,hat:42,openHat:46,ride:51,
+    shaker:70,rim:37,tomLow:45,tomHigh:50,crash:49};
+  function trackBytes(events,isTempo){
+    var out=[],last=0;
+    events.sort(function(a,b){return a.tick-b.tick||a.order-b.order});
+    events.forEach(function(e){
+      out=out.concat(vlq(Math.max(0,e.tick-last)));last=e.tick;
+      out=out.concat(e.data);});
+    out=out.concat(vlq(0),[0xFF,0x2F,0x00]);
+    var head=[0x4D,0x54,0x72,0x6B,
+      (out.length>>24)&255,(out.length>>16)&255,(out.length>>8)&255,out.length&255];
+    return head.concat(out);
+  }
+  var tracks=[];
+  var mpqn=Math.round(60000000/effBpm());
+  var bpb=beatsPerBar();
+  tracks.push(trackBytes([
+    {tick:0,order:0,data:[0xFF,0x03,0x05].concat([].map.call("Tempo",function(c){return c.charCodeAt(0)}))},
+    {tick:0,order:1,data:[0xFF,0x51,0x03,(mpqn>>16)&255,(mpqn>>8)&255,mpqn&255]},
+    {tick:0,order:2,data:[0xFF,0x58,0x04,bpb,2,24,8]}
+  ]));
+  Object.keys(TRACK_LABELS).forEach(function(t){
+    var evs=[],chan=trackChan[t];
+    var name=TRACK_LABELS[t];
+    evs.push({tick:0,order:0,data:[0xFF,0x03,name.length].concat(
+      [].map.call(name,function(c){return c.charCodeAt(0)&127}))});
+    if(t!=="drums")evs.push({tick:0,order:1,data:[0xC0|chan,trackProg[t]]});
+    gen.events.filter(function(e){return e.track===t}).forEach(function(e){
+      var midi=t==="drums"?(drumMidi[e.drum]||38):clamp(e.midi,0,127);
+      var on=Math.round(e.start*PPQ);
+      var off=Math.max(on+30,Math.round((e.start+Math.max(e.dur,0.1))*PPQ));
+      var vel=clamp(Math.round(e.vel*110),1,127);
+      evs.push({tick:on,order:2,data:[0x90|chan,midi,vel]});
+      evs.push({tick:off,order:1,data:[0x80|chan,midi,0]});
+    });
+    tracks.push(trackBytes(evs));
+  });
+  var header=[0x4D,0x54,0x68,0x64,0,0,0,6,0,1,
+    (tracks.length>>8)&255,tracks.length&255,(PPQ>>8)&255,PPQ&255];
+  var all=header;tracks.forEach(function(t){all=all.concat(t)});
+  return new Uint8Array(all);
+}
+
+/* ============ Ekspor MusicXML sederhana ============ */
+function buildMusicXml(){
+  var chords=effectiveChords(state.style),bpb=beatsPerBar(),div=4;
+  var gen=generateEvents(state.style,true);
+  var mel=gen.events.filter(function(e){return e.track==="melody"&&e.kind==="note"});
+  var steps=["C","C","D","D","E","F","F","G","G","A","A","B"];
+  var alters=[0,1,0,1,0,0,1,0,1,0,1,0];
+  function pitchXml(m){
+    var pc=((m%12)+12)%12,oct=Math.floor(m/12)-1;
+    return "<pitch><step>"+steps[pc]+"</step>"+
+      (alters[pc]?"<alter>1</alter>":"")+"<octave>"+oct+"</octave></pitch>";
+  }
+  function typeXml(durBeats){
+    if(durBeats>=4)return"whole";if(durBeats>=2)return"half";
+    if(durBeats>=1)return"quarter";if(durBeats>=0.5)return"eighth";return"16th";
+  }
+  var measures="";
+  for(var b=0;b<chords.length;b++){
+    var ch=chords[b],rootPc=((ch.root+state.transpose)%12+12)%12;
+    var kind={maj:"major",min:"minor","7":"dominant",maj7:"major-seventh",
+      min7:"minor-seventh",dim:"diminished",sus4:"suspended-fourth"}[ch.q];
+    measures+='<measure number="'+(b+1)+'">';
+    if(b===0)measures+="<attributes><divisions>"+div+"</divisions>"+
+      "<key><fifths>0</fifths></key><time><beats>"+bpb+"</beats><beat-type>4</beat-type></time>"+
+      "<clef><sign>G</sign><line>2</line></clef></attributes>"+
+      '<direction><sound tempo="'+effBpm()+'"/></direction>';
+    measures+="<harmony><root><root-step>"+steps[rootPc]+"</root-step>"+
+      (alters[rootPc]?"<root-alter>1</root-alter>":"")+"</root><kind>"+kind+"</kind></harmony>";
+    var barNotes=mel.filter(function(n){return n.start>=b*bpb&&n.start<(b+1)*bpb})
+      .sort(function(a,c){return a.start-c.start});
+    var cursor=b*bpb;
+    barNotes.forEach(function(n){
+      if(n.start>cursor+0.01){
+        var rd=Math.min(n.start,(b+1)*bpb)-cursor;
+        measures+="<note><rest/><duration>"+Math.max(1,Math.round(rd*div))+
+          "</duration><type>"+typeXml(rd)+"</type></note>";}
+      var nd=Math.min(n.dur,(b+1)*bpb-n.start);
+      if(nd>0.03)measures+="<note>"+pitchXml(n.midi)+"<duration>"+
+        Math.max(1,Math.round(nd*div))+"</duration><type>"+typeXml(nd)+"</type></note>";
+      cursor=Math.max(cursor,n.start+nd);
+    });
+    if(cursor<(b+1)*bpb-0.01){
+      var rd2=(b+1)*bpb-cursor;
+      measures+="<note><rest/><duration>"+Math.max(1,Math.round(rd2*div))+
+        "</duration><type>"+typeXml(rd2)+"</type></note>";}
+    measures+="</measure>";
+  }
+  return '<?xml version="1.0" encoding="UTF-8"?>\n'+
+   '<score-partwise version="3.1"><work><work-title>'+
+   esc(($("titleInput").value||"Lagu")+" — gaya "+STYLES[state.style].name)+
+   '</work-title></work><part-list><score-part id="P1"><part-name>Melodi ('+
+   esc(LEAD_NAMES[leadInstrument(state.style)])+
+   ')</part-name></score-part></part-list><part id="P1">'+measures+"</part></score-partwise>";
+}
+
+/* ============ Inisialisasi & binding ============ */
+function init(){
+  var keySel=$("keySelect");
+  NOTE_NAMES.forEach(function(n,i){
+    var o=document.createElement("option");o.value=i;o.textContent=n;keySel.appendChild(o);});
+  var rootSel=$("chordRootSel");
+  NOTE_NAMES.forEach(function(n,i){
+    var o=document.createElement("option");o.value=i;o.textContent=n;rootSel.appendChild(o);});
+  var qualSel=$("chordQualSel");
+  Object.keys(QUAL).forEach(function(q){
+    var o=document.createElement("option");o.value=q;
+    o.textContent=QUAL[q].label+" ("+(QUAL[q].suf||"")+")";qualSel.appendChild(o);});
+
+  $("demoBtn").onclick=function(){setDemo();
+    $("anaStatus").textContent="Contoh rock dimuat. Gaya tujuan: "+STYLES[state.style].name+
+      ". Tekan tombol putar di bawah (B) untuk mendengar hasil ubahannya.";};
+  $("uploadBtn").onclick=function(){$("fileInput").click()};
+  $("fileInput").onchange=function(){
+    if(this.files&&this.files[0])
+      loadAudioFile(this.files[0],this.files[0].name.replace(/\.[^.]+$/,""));
+    this.value="";};
+  $("recBtn").onclick=toggleRecord;
+  $("analyzeBtn").onclick=analyzeBuffer;
+  $("titleInput").oninput=renderSummary;
+
+  $("bpmInput").onchange=function(){this.value=effBpm();renderSummary();updatePosUI(play.pausedBeat)};
+  keySel.onchange=function(){
+    var newRoot=parseInt(this.value,10),delta=newRoot-state.song.keyRoot;
+    if(delta>6)delta-=12;if(delta<-6)delta+=12;
+    state.song.keyRoot=newRoot;
+    state.song.chords.forEach(function(c){c.root=((c.root+delta)%12+12)%12});
+    state.song.melody.forEach(function(n){n.midi+=delta});
+    renderStats();renderChords();renderSummary();drawWave();
+  };
+  $("modeSelect").onchange=function(){state.song.mode=this.value;renderStats();renderSummary()};
+  $("sigSelect").onchange=function(){renderSummary();updatePosUI(0)};
+  $("offsetInput").onchange=renderSummary;
+  $("lengthSelect").onchange=function(){play.pausedBeat=0;renderSummary();updatePosUI(0)};
+  $("transUp").onclick=function(){state.transpose=clamp(state.transpose+1,-12,12);
+    $("transposeVal").textContent=(state.transpose>0?"+":"")+state.transpose;renderSummary()};
+  $("transDown").onclick=function(){state.transpose=clamp(state.transpose-1,-12,12);
+    $("transposeVal").textContent=(state.transpose>0?"+":"")+state.transpose;renderSummary()};
+
+  $("leadSelect").onchange=function(){state.leadChoice=this.value;
+    renderStyles();renderMixer();renderSummary();
+    if(play.playing&&state.ab==="new")startPlayback(currentBeat())};
+  $("leadVol").oninput=function(){state.leadVol=parseFloat(this.value)/100;
+    $("leadVolVal").textContent=this.value+"%";applyLiveMixer();renderSummary()};
+  $("blues12Check").onchange=function(){renderSummary();updatePosUI(0)};
+  $("melodyMode").onchange=renderSummary;
+  [["intensityRange","intensityVal"],["swingRange","swingVal"],["humanRange","humanVal"]]
+  .forEach(function(pair){
+    $(pair[0]).oninput=function(){$(pair[1]).textContent=this.value+"%";renderSummary()};});
+  $("varBtn").onclick=function(){
+    state.seed=Math.floor(Math.random()*9000)+1;
+    $("seedLabel").textContent="Variasi #"+state.seed+".";renderSummary();
+    if(play.playing&&state.ab==="new")startPlayback(currentBeat());};
+  $("guideVol").oninput=function(){$("guideVolVal").textContent=this.value+"%"};
+  document.querySelectorAll('input[name=guide]').forEach(function(r){
+    r.onchange=function(){if(play.playing&&state.ab==="new")startPlayback(currentBeat())};});
+
+  rootSel.onchange=function(){state.song.chords[state.selBar].root=parseInt(this.value,10);
+    renderChords();renderSummary()};
+  qualSel.onchange=function(){state.song.chords[state.selBar].q=this.value;
+    renderChords();renderSummary()};
+  $("addBarBtn").onclick=function(){
+    if(state.song.chords.length>=64)return;
+    var last=state.song.chords[state.song.chords.length-1];
+    state.song.chords.push({root:last.root,q:last.q});
+    state.selBar=state.song.chords.length-1;
+    renderStats();renderChords();renderSummary();};
+  $("delBarBtn").onclick=function(){
+    if(state.song.chords.length<=1)return;
+    state.song.chords.pop();
+    state.selBar=Math.min(state.selBar,state.song.chords.length-1);
+    renderStats();renderChords();renderSummary();};
+
+  function setAB(mode){
+    var wasPlaying=play.playing,pos=currentBeat();
+    state.ab=mode;
+    $("abOrig").classList.toggle("sel",mode==="orig");
+    $("abNew").classList.toggle("sel",mode==="new");
+    if(wasPlaying)startPlayback(pos);
+  }
+  $("abOrig").onclick=function(){setAB("orig")};
+  $("abNew").onclick=function(){setAB("new")};
+  $("playBtn").onclick=function(){
+    if(play.playing)stopPlayback(true);
+    else startPlayback(play.pausedBeat>=((play.totalBeats||totalBeats(state.style))-0.05)?0:play.pausedBeat);
+  };
+  $("stopBtn").onclick=function(){stopPlayback(false);drawWave()};
+  $("masterRange").oninput=function(){
+    if(play.graph&&AC)play.graph.master.gain.setTargetAtTime(masterVol(),AC.currentTime,0.03);};
+  $("progressBar").onclick=function(ev){
+    var rect=this.getBoundingClientRect();
+    var ratio=clamp((ev.clientX-rect.left)/rect.width,0,1);
+    var total=play.playing?play.totalBeats:totalBeats(state.ab==="orig"?"rock":state.style);
+    if(play.playing)startPlayback(ratio*total);
+    else{play.pausedBeat=ratio*total;updatePosUI(play.pausedBeat);drawWave(play.pausedBeat)}
+  };
+
+  $("exportWav").onclick=async function(){
+    var btn=this;btn.disabled=true;
+    $("exportStatus").textContent="Me-render WAV aransemen "+STYLES[state.style].name+"…";
+    try{var blob=await renderWavBlob();
+      download(blob,fileBase()+".wav");
+      $("exportStatus").textContent="WAV terunduh: "+fileBase()+".wav ("+
+        Math.round(blob.size/1024)+" KB). Cek folder Download.";
+    }catch(err){$("exportStatus").textContent="Ekspor WAV gagal: "+err.message}
+    btn.disabled=false;};
+  $("exportMidi").onclick=function(){
+    try{var bytes=buildMidiBytes();
+      download(new Blob([bytes],{type:"audio/midi"}),fileBase()+".mid");
+      $("exportStatus").textContent="MIDI multi-trek terunduh: "+fileBase()+".mid ("+bytes.length+" byte).";
+    }catch(err){$("exportStatus").textContent="Ekspor MIDI gagal: "+err.message}};
+  $("exportXml").onclick=function(){
+    download(new Blob([buildMusicXml()],{type:"application/vnd.recordare.musicxml+xml"}),
+      fileBase()+".musicxml");
+    $("exportStatus").textContent="MusicXML terunduh: "+fileBase()+".musicxml — bisa dibuka di MuseScore untuk partitur.";};
+  $("exportTxt").onclick=function(){
+    download(new Blob([summaryText()],{type:"text/plain;charset=utf-8"}),fileBase()+"-ringkasan.txt");
+    $("exportStatus").textContent="Ringkasan teks terunduh.";};
+  $("copySummary").onclick=async function(){
+    try{await navigator.clipboard.writeText(summaryText());
+      $("exportStatus").textContent="Ringkasan tersalin, siap ditempel ke WhatsApp.";
+    }catch(e){$("exportStatus").textContent="Tidak bisa menyalin otomatis — blok teks ringkasan lalu salin manual."}};
+
+  renderStyles();renderStats();renderChords();renderMixer();renderSummary();
+  drawWave();updatePosUI(0);drawMeter(0);
+}
+document.addEventListener("DOMContentLoaded",init);
+</script>
+</body>
+</html>
